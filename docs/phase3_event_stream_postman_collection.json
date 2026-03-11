@@ -1,0 +1,116 @@
+{
+  "info": {
+    "name": "Odoo App Phase 3 Event Stream",
+    "_postman_id": "1f50ecb6-6a63-448b-84c7-061a8d0d5f16",
+    "description": "Phase 3 delta endpoint for realtime recovery.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://demo.mrk.so/odoo/apps"
+    },
+    {
+      "key": "db",
+      "value": "demo"
+    },
+    {
+      "key": "access_token",
+      "value": ""
+    },
+    {
+      "key": "since_event_id",
+      "value": "0"
+    }
+  ],
+  "item": [
+    {
+      "name": "1 - Delta (GET)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/mobile/realtime/delta?db={{db}}&since_event_id={{since_event_id}}&limit=100",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "mobile",
+            "realtime",
+            "delta"
+          ],
+          "query": [
+            {
+              "key": "db",
+              "value": "{{db}}"
+            },
+            {
+              "key": "since_event_id",
+              "value": "{{since_event_id}}"
+            },
+            {
+              "key": "limit",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "let json = {};",
+              "try { json = pm.response.json(); } catch (e) {}",
+              "if (json.success && json.data) {",
+              "  pm.collectionVariables.set('since_event_id', String(json.data.next_since_event_id || 0));",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2 - Delta (POST)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"db\": \"{{db}}\",\n  \"since_event_id\": {{since_event_id}},\n  \"limit\": 100\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/mobile/realtime/delta",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "mobile",
+            "realtime",
+            "delta"
+          ]
+        }
+      }
+    }
+  ]
+}
+

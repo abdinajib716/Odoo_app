@@ -1,0 +1,125 @@
+{
+  "info": {
+    "name": "Odoo App Phase 4 Gateway Ops",
+    "_postman_id": "4fb723d4-b73a-4db7-b1f9-afb0d2491d31",
+    "description": "Phase 4 operational endpoints for gateway health and event delivery verification.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://demo.mrk.so/odoo/apps"
+    },
+    {
+      "key": "db",
+      "value": "demo"
+    },
+    {
+      "key": "gateway_secret",
+      "value": "mrk-phase2-gateway-secret-change"
+    }
+  ],
+  "item": [
+    {
+      "name": "1 - Realtime Health",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Gateway-Secret",
+            "value": "{{gateway_secret}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/mobile/realtime/health?db={{db}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "mobile",
+            "realtime",
+            "health"
+          ],
+          "query": [
+            {
+              "key": "db",
+              "value": "{{db}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "2 - Publish Probe",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Gateway-Secret",
+            "value": "{{gateway_secret}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"db\": \"{{db}}\",\n  \"message\": \"phase4 manual probe\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/mobile/realtime/publish-probe",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "mobile",
+            "realtime",
+            "publish-probe"
+          ]
+        }
+      }
+    },
+    {
+      "name": "3 - Recent Events",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Gateway-Secret",
+            "value": "{{gateway_secret}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/mobile/realtime/events/recent?db={{db}}&limit=20",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "mobile",
+            "realtime",
+            "events",
+            "recent"
+          ],
+          "query": [
+            {
+              "key": "db",
+              "value": "{{db}}"
+            },
+            {
+              "key": "limit",
+              "value": "20"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
+

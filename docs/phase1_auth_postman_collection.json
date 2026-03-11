@@ -1,0 +1,200 @@
+{
+  "info": {
+    "name": "Odoo App Phase 1 Auth",
+    "_postman_id": "2c7fb263-6fd8-4bf8-9e5f-7db3b3550023",
+    "description": "Phase 1 auth endpoints for odoo_app addon.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://demo.mrk.so/odoo/apps"
+    },
+    {
+      "key": "db",
+      "value": "demo"
+    },
+    {
+      "key": "login",
+      "value": "admin"
+    },
+    {
+      "key": "password",
+      "value": "admin"
+    },
+    {
+      "key": "company_id",
+      "value": "1"
+    },
+    {
+      "key": "access_token",
+      "value": ""
+    },
+    {
+      "key": "refresh_token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1 - Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"db\": \"{{db}}\",\n  \"login\": \"{{login}}\",\n  \"password\": \"{{password}}\",\n  \"company_id\": {{company_id}},\n  \"device\": {\n    \"uid\": \"flutter-device-001\",\n    \"name\": \"Pixel 8\",\n    \"platform\": \"android\",\n    \"app_version\": \"1.0.0\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/mobile/auth/login",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "mobile",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "let json = {};",
+              "try { json = pm.response.json(); } catch (e) {}",
+              "if (json.success && json.data) {",
+              "  pm.collectionVariables.set('access_token', json.data.access_token || '');",
+              "  pm.collectionVariables.set('refresh_token', json.data.refresh_token || '');",
+              "}",
+              "pm.test('Login status is 200', function () {",
+              "  pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2 - Refresh",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"db\": \"{{db}}\",\n  \"refresh_token\": \"{{refresh_token}}\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/mobile/auth/refresh",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "mobile",
+            "auth",
+            "refresh"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "let json = {};",
+              "try { json = pm.response.json(); } catch (e) {}",
+              "if (json.success && json.data) {",
+              "  pm.collectionVariables.set('access_token', json.data.access_token || '');",
+              "  pm.collectionVariables.set('refresh_token', json.data.refresh_token || '');",
+              "}",
+              "pm.test('Refresh status is 200', function () {",
+              "  pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3 - Me",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/mobile/auth/me?db={{db}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "mobile",
+            "auth",
+            "me"
+          ],
+          "query": [
+            {
+              "key": "db",
+              "value": "{{db}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "4 - Logout",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"db\": \"{{db}}\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/mobile/auth/logout",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "mobile",
+            "auth",
+            "logout"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="ir_cron_odoo_app_mobile_session_cleanup" model="ir.cron">
+        <field name="name">Odoo App - Cleanup Mobile Sessions</field>
+        <field name="model_id" ref="model_odoo_app_mobile_session"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_cleanup_mobile_sessions()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active">True</field>
+    </record>
+
+    <record id="ir_cron_odoo_app_realtime_ticket_cleanup" model="ir.cron">
+        <field name="name">Odoo App - Cleanup Realtime Tickets</field>
+        <field name="model_id" ref="model_odoo_app_realtime_ticket"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_cleanup_realtime_tickets()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+        <field name="active">True</field>
+    </record>
+
+    <record id="ir_cron_odoo_app_event_republish" model="ir.cron">
+        <field name="name">Odoo App - Republish Failed Events</field>
+        <field name="model_id" ref="model_odoo_app_event_stream"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_republish_failed_events()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">minutes</field>
+        <field name="active">True</field>
+    </record>
+
+    <record id="ir_cron_odoo_app_event_cleanup" model="ir.cron">
+        <field name="name">Odoo App - Cleanup Old Events</field>
+        <field name="model_id" ref="model_odoo_app_event_stream"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_cleanup_events()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active">True</field>
+    </record>
+</odoo>

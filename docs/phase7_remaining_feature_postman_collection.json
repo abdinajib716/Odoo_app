@@ -1,0 +1,211 @@
+{
+  "info": {
+    "name": "Odoo App Phase 7 Remaining MVP Features",
+    "_postman_id": "49ea2f26-3fdb-4f6e-8f76-a42ba828dbe1",
+    "description": "Remaining MVP feature endpoints: customers, inventory detail/movements, payables, reports.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "https://demo.mrk.so/odoo/apps" },
+    { "key": "db", "value": "demo" },
+    { "key": "access_token", "value": "" },
+    { "key": "date_from", "value": "2026-03-01" },
+    { "key": "date_to", "value": "2026-03-02" },
+    { "key": "product_id", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "1 - Sales Top Customers",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+        "url": {
+          "raw": "{{base_url}}/api/v1/mobile/sales/top-customers?db={{db}}&date_from={{date_from}}&date_to={{date_to}}&limit=10",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "mobile", "sales", "top-customers"],
+          "query": [
+            { "key": "db", "value": "{{db}}" },
+            { "key": "date_from", "value": "{{date_from}}" },
+            { "key": "date_to", "value": "{{date_to}}" },
+            { "key": "limit", "value": "10" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "2 - Sales Customer Ranking",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+        "url": {
+          "raw": "{{base_url}}/api/v1/mobile/sales/customer-ranking?db={{db}}&date_from={{date_from}}&date_to={{date_to}}&limit=5",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "mobile", "sales", "customer-ranking"],
+          "query": [
+            { "key": "db", "value": "{{db}}" },
+            { "key": "date_from", "value": "{{date_from}}" },
+            { "key": "date_to", "value": "{{date_to}}" },
+            { "key": "limit", "value": "5" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "3 - Inventory Purchase Orders",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+        "url": {
+          "raw": "{{base_url}}/api/v1/mobile/inventory/purchase-orders?db={{db}}&date_from={{date_from}}&date_to={{date_to}}&limit=20",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "mobile", "inventory", "purchase-orders"],
+          "query": [
+            { "key": "db", "value": "{{db}}" },
+            { "key": "date_from", "value": "{{date_from}}" },
+            { "key": "date_to", "value": "{{date_to}}" },
+            { "key": "limit", "value": "20" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "4 - Inventory Products",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+        "url": {
+          "raw": "{{base_url}}/api/v1/mobile/inventory/products?db={{db}}&limit=50&offset=0",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "mobile", "inventory", "products"],
+          "query": [
+            { "key": "db", "value": "{{db}}" },
+            { "key": "limit", "value": "50" },
+            { "key": "offset", "value": "0" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "5 - Inventory Product Detail",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+        "url": {
+          "raw": "{{base_url}}/api/v1/mobile/inventory/product-detail?db={{db}}&product_id={{product_id}}&move_limit=20",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "mobile", "inventory", "product-detail"],
+          "query": [
+            { "key": "db", "value": "{{db}}" },
+            { "key": "product_id", "value": "{{product_id}}" },
+            { "key": "move_limit", "value": "20" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "6 - Inventory Stock Movements",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+        "url": {
+          "raw": "{{base_url}}/api/v1/mobile/inventory/stock-movements?db={{db}}&date_from={{date_from}}&date_to={{date_to}}&movement_type=all&limit=50",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "mobile", "inventory", "stock-movements"],
+          "query": [
+            { "key": "db", "value": "{{db}}" },
+            { "key": "date_from", "value": "{{date_from}}" },
+            { "key": "date_to", "value": "{{date_to}}" },
+            { "key": "movement_type", "value": "all" },
+            { "key": "limit", "value": "50" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "7 - Inventory Low Stock",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+        "url": {
+          "raw": "{{base_url}}/api/v1/mobile/inventory/low-stock?db={{db}}&threshold=0&limit=100",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "mobile", "inventory", "low-stock"],
+          "query": [
+            { "key": "db", "value": "{{db}}" },
+            { "key": "threshold", "value": "0" },
+            { "key": "limit", "value": "100" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "8 - Finance Aged Payables",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+        "url": {
+          "raw": "{{base_url}}/api/v1/mobile/finance/aged-payables?db={{db}}&limit=50",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "mobile", "finance", "aged-payables"],
+          "query": [
+            { "key": "db", "value": "{{db}}" },
+            { "key": "limit", "value": "50" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "9 - Reports Products",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+        "url": {
+          "raw": "{{base_url}}/api/v1/mobile/reports/products?db={{db}}&date_from={{date_from}}&date_to={{date_to}}&top_limit=10&least_limit=10",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "mobile", "reports", "products"],
+          "query": [
+            { "key": "db", "value": "{{db}}" },
+            { "key": "date_from", "value": "{{date_from}}" },
+            { "key": "date_to", "value": "{{date_to}}" },
+            { "key": "top_limit", "value": "10" },
+            { "key": "least_limit", "value": "10" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "10 - Reports Customers",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+        "url": {
+          "raw": "{{base_url}}/api/v1/mobile/reports/customers?db={{db}}&date_from={{date_from}}&date_to={{date_to}}&limit=10",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "mobile", "reports", "customers"],
+          "query": [
+            { "key": "db", "value": "{{db}}" },
+            { "key": "date_from", "value": "{{date_from}}" },
+            { "key": "date_to", "value": "{{date_to}}" },
+            { "key": "limit", "value": "10" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "11 - Reports Aged Payables",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+        "url": {
+          "raw": "{{base_url}}/api/v1/mobile/reports/aged-payables?db={{db}}&limit=50",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "mobile", "reports", "aged-payables"],
+          "query": [
+            { "key": "db", "value": "{{db}}" },
+            { "key": "limit", "value": "50" }
+          ]
+        }
+      }
+    }
+  ]
+}

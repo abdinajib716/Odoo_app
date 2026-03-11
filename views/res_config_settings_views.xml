@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_odoo_app" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.odoo.app</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="90"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='general_settings']" position="inside">
+                <block title="Odoo App Mobile API" name="odoo_app_mobile_api_settings" groups="base.group_system">
+                    <setting id="odoo_app_auth_tokens" string="Authentication Tokens" help="Control mobile access and refresh token lifetime.">
+                        <div class="row mt8">
+                            <div class="col-12 col-lg-6">
+                                <label for="odoo_app_auth_access_ttl_minutes"/>
+                                <field name="odoo_app_auth_access_ttl_minutes" class="w-auto"/>
+                            </div>
+                            <div class="col-12 col-lg-6">
+                                <label for="odoo_app_auth_refresh_ttl_days"/>
+                                <field name="odoo_app_auth_refresh_ttl_days" class="w-auto"/>
+                            </div>
+                        </div>
+                    </setting>
+
+                    <setting id="odoo_app_realtime_gateway" string="Realtime Gateway" help="Endpoint and security for dedicated WebSocket gateway handshake.">
+                        <div class="row mt8">
+                            <div class="col-12 col-lg-6">
+                                <label for="odoo_app_realtime_ws_url"/>
+                                <field name="odoo_app_realtime_ws_url" placeholder="wss://demo.mrk.so/realtime/ws"/>
+                            </div>
+                            <div class="col-12 col-lg-6">
+                                <label for="odoo_app_realtime_gateway_secret"/>
+                                <field name="odoo_app_realtime_gateway_secret" password="True" placeholder="Shared secret with gateway"/>
+                            </div>
+                        </div>
+                        <div class="text-muted mt8">
+                            Best practice: Use a long random secret and rotate it periodically.
+                        </div>
+                    </setting>
+
+                    <setting id="odoo_app_realtime_timing" string="Realtime Timing" help="Tune websocket ticket TTL, heartbeat, and reconnect policy.">
+                        <div class="row mt8">
+                            <div class="col-12 col-lg-3">
+                                <label for="odoo_app_realtime_ws_ticket_ttl_seconds"/>
+                                <field name="odoo_app_realtime_ws_ticket_ttl_seconds" class="w-auto"/>
+                            </div>
+                            <div class="col-12 col-lg-3">
+                                <label for="odoo_app_realtime_heartbeat_seconds"/>
+                                <field name="odoo_app_realtime_heartbeat_seconds" class="w-auto"/>
+                            </div>
+                            <div class="col-12 col-lg-3">
+                                <label for="odoo_app_realtime_reconnect_min_ms"/>
+                                <field name="odoo_app_realtime_reconnect_min_ms" class="w-auto"/>
+                            </div>
+                            <div class="col-12 col-lg-3">
+                                <label for="odoo_app_realtime_reconnect_max_ms"/>
+                                <field name="odoo_app_realtime_reconnect_max_ms" class="w-auto"/>
+                            </div>
+                        </div>
+                    </setting>
+
+                    <setting id="odoo_app_realtime_redis" string="Redis Publisher" help="Configure Redis connectivity for event publishing to gateway channels.">
+                        <div class="row mt8">
+                            <div class="col-12 col-lg-4">
+                                <label for="odoo_app_realtime_redis_host"/>
+                                <field name="odoo_app_realtime_redis_host" placeholder="redis hostname or IP"/>
+                            </div>
+                            <div class="col-12 col-lg-2">
+                                <label for="odoo_app_realtime_redis_port"/>
+                                <field name="odoo_app_realtime_redis_port" class="w-auto"/>
+                            </div>
+                            <div class="col-12 col-lg-2">
+                                <label for="odoo_app_realtime_redis_db"/>
+                                <field name="odoo_app_realtime_redis_db" class="w-auto"/>
+                            </div>
+                            <div class="col-12 col-lg-4">
+                                <label for="odoo_app_realtime_redis_password"/>
+                                <field name="odoo_app_realtime_redis_password" password="True"/>
+                            </div>
+                        </div>
+                        <div class="row mt8">
+                            <div class="col-12 col-lg-6">
+                                <label for="odoo_app_realtime_redis_channel_prefix"/>
+                                <field name="odoo_app_realtime_redis_channel_prefix" placeholder="prod or tenant name"/>
+                            </div>
+                            <div class="col-12 col-lg-3">
+                                <label for="odoo_app_realtime_redis_timeout_seconds"/>
+                                <field name="odoo_app_realtime_redis_timeout_seconds" class="w-auto"/>
+                            </div>
+                            <div class="col-12 col-lg-3">
+                                <label for="odoo_app_realtime_event_retention_days"/>
+                                <field name="odoo_app_realtime_event_retention_days" class="w-auto"/>
+                            </div>
+                        </div>
+                        <div class="text-muted mt8">
+                            Best practice: Use private network Redis, enforce AUTH, and separate channels with a prefix per environment.
+                        </div>
+                        <div class="mt8">
+                            <button
+                                name="action_test_odoo_app_redis_connection"
+                                type="object"
+                                string="Test Redis Connection"
+                                class="btn btn-secondary"
+                            />
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_odoo_app_mobile_session_system,odoo_app.mobile_session.system,model_odoo_app_mobile_session,base.group_system,1,1,1,1
+access_odoo_app_realtime_ticket_system,odoo_app.realtime_ticket.system,model_odoo_app_realtime_ticket,base.group_system,1,1,1,1
+access_odoo_app_event_stream_system,odoo_app.event_stream.system,model_odoo_app_event_stream,base.group_system,1,1,1,1

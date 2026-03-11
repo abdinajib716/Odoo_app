@@ -1,0 +1,163 @@
+{
+  "info": {
+    "name": "Odoo App Phase 2 Realtime",
+    "_postman_id": "f42e4ad0-6f9d-4516-bf22-456266528319",
+    "description": "Phase 2 realtime bootstrap and ws-ticket APIs for odoo_app addon.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://demo.mrk.so/odoo/apps"
+    },
+    {
+      "key": "db",
+      "value": "demo"
+    },
+    {
+      "key": "access_token",
+      "value": ""
+    },
+    {
+      "key": "ws_ticket",
+      "value": ""
+    },
+    {
+      "key": "gateway_secret",
+      "value": "CHANGE_ME"
+    }
+  ],
+  "item": [
+    {
+      "name": "1 - Realtime Bootstrap",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"db\": \"{{db}}\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/mobile/realtime/bootstrap",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "mobile",
+            "realtime",
+            "bootstrap"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "let json = {};",
+              "try { json = pm.response.json(); } catch (e) {}",
+              "if (json.success && json.data && json.data.auth) {",
+              "  pm.collectionVariables.set('ws_ticket', json.data.auth.ws_ticket || '');",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2 - Issue WS Ticket",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"db\": \"{{db}}\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/mobile/realtime/ws-ticket",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "mobile",
+            "realtime",
+            "ws-ticket"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "let json = {};",
+              "try { json = pm.response.json(); } catch (e) {}",
+              "if (json.success && json.data && json.data.auth) {",
+              "  pm.collectionVariables.set('ws_ticket', json.data.auth.ws_ticket || '');",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3 - Verify WS Ticket (Gateway)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Gateway-Secret",
+            "value": "{{gateway_secret}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"db\": \"{{db}}\",\n  \"ws_ticket\": \"{{ws_ticket}}\",\n  \"consume\": true\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/mobile/realtime/ws-ticket/verify",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "mobile",
+            "realtime",
+            "ws-ticket",
+            "verify"
+          ]
+        }
+      }
+    }
+  ]
+}
+

@@ -1,0 +1,263 @@
+{
+  "info": {
+    "name": "Odoo App Phase 6 MVP Features",
+    "_postman_id": "c2b8299f-6fa4-4f0f-8f43-10b4be66f9de",
+    "description": "MVP feature endpoints: dashboard, sales, inventory, reports.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://demo.mrk.so/odoo/apps"
+    },
+    {
+      "key": "db",
+      "value": "demo"
+    },
+    {
+      "key": "access_token",
+      "value": ""
+    },
+    {
+      "key": "date_from",
+      "value": "2026-03-01"
+    },
+    {
+      "key": "date_to",
+      "value": "2026-03-02"
+    }
+  ],
+  "item": [
+    {
+      "name": "1 - App Context",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/mobile/app/context?db={{db}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "mobile",
+            "app",
+            "context"
+          ],
+          "query": [
+            {
+              "key": "db",
+              "value": "{{db}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "2 - Dashboard Summary",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/mobile/dashboard/summary?db={{db}}&date_from={{date_from}}&date_to={{date_to}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "mobile",
+            "dashboard",
+            "summary"
+          ],
+          "query": [
+            {
+              "key": "db",
+              "value": "{{db}}"
+            },
+            {
+              "key": "date_from",
+              "value": "{{date_from}}"
+            },
+            {
+              "key": "date_to",
+              "value": "{{date_to}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "3 - Sales List",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/mobile/sales/list?db={{db}}&date_from={{date_from}}&date_to={{date_to}}&limit=20&offset=0",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "mobile",
+            "sales",
+            "list"
+          ],
+          "query": [
+            {
+              "key": "db",
+              "value": "{{db}}"
+            },
+            {
+              "key": "date_from",
+              "value": "{{date_from}}"
+            },
+            {
+              "key": "date_to",
+              "value": "{{date_to}}"
+            },
+            {
+              "key": "limit",
+              "value": "20"
+            },
+            {
+              "key": "offset",
+              "value": "0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "4 - Top Products",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/mobile/sales/top-products?db={{db}}&date_from={{date_from}}&date_to={{date_to}}&limit=10",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "mobile",
+            "sales",
+            "top-products"
+          ],
+          "query": [
+            {
+              "key": "db",
+              "value": "{{db}}"
+            },
+            {
+              "key": "date_from",
+              "value": "{{date_from}}"
+            },
+            {
+              "key": "date_to",
+              "value": "{{date_to}}"
+            },
+            {
+              "key": "limit",
+              "value": "10"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "5 - Inventory Overview",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/mobile/inventory/overview?db={{db}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "mobile",
+            "inventory",
+            "overview"
+          ],
+          "query": [
+            {
+              "key": "db",
+              "value": "{{db}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "6 - Sales Daily Report",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/mobile/reports/sales-daily?db={{db}}&date_from={{date_from}}&date_to={{date_to}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "mobile",
+            "reports",
+            "sales-daily"
+          ],
+          "query": [
+            {
+              "key": "db",
+              "value": "{{db}}"
+            },
+            {
+              "key": "date_from",
+              "value": "{{date_from}}"
+            },
+            {
+              "key": "date_to",
+              "value": "{{date_to}}"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
+
